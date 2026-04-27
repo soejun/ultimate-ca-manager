@@ -74,6 +74,34 @@ services:
     labels:
       - "com.ultimate-ca-manager.environment=development"
   
+  # Frontend Vite dev server with hot-reload
+  frontend:
+    image: node:20-alpine
+    container_name: ucm-frontend
+    restart: unless-stopped
+    working_dir: /app/frontend
+
+    volumes:
+      - .:/app:rw                   # whole repo so ../VERSION resolves
+      - /app/frontend/node_modules  # anonymous volume keeps container node_modules
+
+    environment:
+      - VITE_API_TARGET=https://ucm:8443
+
+    command: sh -c "npm install && npm run dev"
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - ucm
+
+    networks:
+      - ucm-network
+
+    labels:
+      - "com.ultimate-ca-manager.service=frontend-dev"
+
   # Optional: Mailhog for testing email notifications
   mailhog:
     image: mailhog/mailhog:latest
@@ -101,3 +129,4 @@ services:
   #   
   #   networks:
   #     - ucm-network
+

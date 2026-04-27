@@ -17,10 +17,10 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    port: 5173,host:true,
     proxy: {
       '/api': {
-        target: 'https://localhost:8443',
+        target: process.env.VITE_API_TARGET || 'https://localhost:8443',
         changeOrigin: true,
         secure: false,
       },
